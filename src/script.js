@@ -66,8 +66,11 @@ function typeLines() {
   step();
 }
 
-if (prefersReducedMotion) {
-  renderStatic();
-} else {
-  typeLines();
+// The boot log only exists on the home page; other pages just need the footer year.
+if (target) {
+  if (prefersReducedMotion) {
+    renderStatic();
+  } else {
+    typeLines();
+  }
 }

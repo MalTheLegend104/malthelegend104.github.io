@@ -1,0 +1,43 @@
+---
+layout: base.njk
+---
+{% set projectPosts = collections.devlog | inProject(project) %}
+{% set prevPost = projectPosts | getPreviousCollectionItem(page) %}
+{% set nextPost = projectPosts | getNextCollectionItem(page) %}
+
+{% include "site-header.njk" %}
+
+<main class="post-main">
+	<article class="post">
+		<p class="post-path"><span class="prompt">$</span> cat ~/devlog/{{ page.fileSlug }}.md</p>
+
+		<header class="post-header">
+			<h1>{{ title }}</h1>
+			<p class="post-meta">
+				<time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time>
+				<span class="tag tag-project">{{ project | projectName }}</span>
+			</p>
+		</header>
+
+		<div class="prose">
+{{ content | safe }}
+		</div>
+
+		<nav class="post-nav" aria-label="Devlog navigation">
+			{% if prevPost %}
+			<a class="post-nav-link post-nav-prev" href="{{ prevPost.url }}" rel="prev">
+				<span class="post-nav-label">← previous</span>
+				<span class="post-nav-title">{{ prevPost.data.title }}</span>
+			</a>
+			{% endif %}
+			{% if nextPost %}
+			<a class="post-nav-link post-nav-next" href="{{ nextPost.url }}" rel="next">
+				<span class="post-nav-label">next →</span>
+				<span class="post-nav-title">{{ nextPost.data.title }}</span>
+			</a>
+			{% endif %}
+		</nav>
+
+		<p class="post-back"><a href="/devlog/">← all devlog entries</a></p>
+	</article>
+</main>

@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: Devlog
+description: Notes on what changed in WallOS, WallShell, Apollo, and other projects.
+permalink: /devlog/
+---
+{% include "site-header.njk" %}
+
+<main>
+	<section class="devlog-archive">
+		<h2><span class="prompt">$</span> ls -t ~/devlog</h2>
+
+		{% if collections.devlog.length %}
+		<ol class="entry-list">
+			{% for post in collections.devlog | reverse %}
+			<li class="entry">
+				<time class="entry-date" datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+				<div class="entry-body">
+					<div class="entry-head">
+						<a class="entry-title" href="{{ post.url }}">{{ post.data.title }}</a>
+						<span class="tag tag-project">{{ post.data.project | projectName }}</span>
+					</div>
+					{% if post.data.summary %}<p class="entry-summary">{{ post.data.summary }}</p>{% endif %}
+				</div>
+			</li>
+			{% endfor %}
+		</ol>
+		{% else %}
+		<p class="empty">No entries yet.</p>
+		{% endif %}
+	</section>
+</main>
