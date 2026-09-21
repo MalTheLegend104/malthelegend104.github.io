@@ -15,7 +15,7 @@ layout: base.njk
 			<h1>{{ title }}</h1>
 			<p class="post-meta">
 				<time datetime="{{ page.date | isoDate }}">{{ page.date | isoDate }}</time>
-				<span class="tag tag-project">{{ project | projectName }}</span>
+				<a class="tag tag-project" href="/devlog/category/{{ project }}/">{{ project | projectName }}</a>
 			</p>
 		</header>
 
@@ -23,6 +23,7 @@ layout: base.njk
 {{ content | safe }}
 		</div>
 
+		{% if prevPost or nextPost %}
 		<nav class="post-nav" aria-label="Devlog navigation">
 			{% if prevPost %}
 			<a class="post-nav-link post-nav-prev" href="{{ prevPost.url }}" rel="prev">
@@ -37,6 +38,7 @@ layout: base.njk
 			</a>
 			{% endif %}
 		</nav>
+		{% endif %}
 
 		<p class="post-back"><a href="/devlog/">← all devlog entries</a></p>
 	</article>

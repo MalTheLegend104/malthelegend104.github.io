@@ -2,7 +2,7 @@
 	<a class="site-name" href="/"><span class="prompt">$</span> {{ site.title }}</a>
 	<nav class="site-nav">
 		<a href="/#projects">Projects</a>
-		<a href="/devlog/"{% if page.url == "/devlog/" %} aria-current="page"{% endif %}>Devlog</a>
+		<a href="/devlog/"{% if page.url == "/devlog/" or cat %} aria-current="page"{% endif %}>Devlog</a>
 		<a href="/#about">About</a>
 		<a href="{{ site.github }}" target="_blank" rel="noopener">GitHub ↗</a>
 	</nav>

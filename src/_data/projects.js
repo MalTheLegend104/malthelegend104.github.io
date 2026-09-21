@@ -10,6 +10,7 @@ export default [
 	{ slug: "wallos", name: "WallOS", home: true },
 	{ slug: "wallshell", name: "WallShell", home: true },
 	{ slug: "apollo", name: "Apollo", home: true },
-
-	// { slug: "some-other-project", name: "Some Other Project", home: false },
+	
+	// Not a project. A catch-all for general posts (complaints, things I found interesting, etc).
+	{ slug: "notes", name: "Notes", home: true },
 ];

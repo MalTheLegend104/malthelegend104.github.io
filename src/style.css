@@ -817,3 +817,60 @@ section h2 .prompt {
 .token.inserted {
 	color: var(--accent-2);
 }
+
+/* ---------------------------------------------------------
+   Devlog category filter
+--------------------------------------------------------- */
+.filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0 0 1.5rem;
+	font-family: var(--font-mono);
+}
+
+.filter-label {
+	font-size: 0.82rem;
+	color: var(--text-dim);
+	margin-right: 0.25rem;
+}
+
+.filter-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.3rem 0.7rem;
+	font-size: 0.82rem;
+	color: var(--text-dim);
+	background: transparent;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-chip:hover,
+.filter-chip:focus-visible {
+	color: var(--text);
+	border-color: var(--accent);
+	text-decoration: none;
+}
+
+.filter-chip[aria-current="page"] {
+	color: var(--accent);
+	background: var(--bg-raised);
+	border-color: var(--accent);
+}
+
+.filter-count {
+	font-size: 0.72rem;
+	opacity: 0.7;
+}
+
+/* Project tags that link to their category page */
+a.tag-project:hover,
+a.tag-project:focus-visible {
+	color: var(--accent);
+	border-color: var(--accent);
+	text-decoration: none;
+}

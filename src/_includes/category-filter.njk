@@ -1,0 +1,10 @@
+{# Filter links. `cat` is only set on a category page; on the full list nothing is "current" but All. #}
+{% if collections.devlogCategories.length %}
+<nav class="filter" aria-label="Filter devlog by category">
+	<span class="filter-label">filter:</span>
+	<a class="filter-chip" href="/devlog/"{% if not cat %} aria-current="page"{% endif %}>All <span class="filter-count">{{ collections.devlog.length }}</span></a>
+	{% for c in collections.devlogCategories %}
+	<a class="filter-chip" href="/devlog/category/{{ c.slug }}/"{% if cat and cat.slug == c.slug %} aria-current="page"{% endif %}>{{ c.name }} <span class="filter-count">{{ c.posts.length }}</span></a>
+	{% endfor %}
+</nav>
+{% endif %}

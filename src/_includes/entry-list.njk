@@ -1,0 +1,19 @@
+{# Expects `entries`: an array of posts, already in the order to display. #}
+{% if entries.length %}
+<ol class="entry-list">
+	{% for post in entries %}
+	<li class="entry">
+		<time class="entry-date" datetime="{{ post.date | isoDate }}">{{ post.date | isoDate }}</time>
+		<div class="entry-body">
+			<div class="entry-head">
+				<a class="entry-title" href="{{ post.url }}">{{ post.data.title }}</a>
+				<a class="tag tag-project" href="/devlog/category/{{ post.data.project }}/">{{ post.data.project | projectName }}</a>
+			</div>
+			{% if post.data.summary %}<p class="entry-summary">{{ post.data.summary }}</p>{% endif %}
+		</div>
+	</li>
+	{% endfor %}
+</ol>
+{% else %}
+<p class="empty">No entries yet.</p>
+{% endif %}

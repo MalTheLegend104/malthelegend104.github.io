@@ -1,0 +1,23 @@
+---
+layout: base.njk
+pagination:
+  data: collections.devlogCategories
+  size: 1
+  alias: cat
+permalink: /devlog/category/{{ cat.slug }}/
+eleventyComputed:
+  title: "{{ cat.name }} devlog"
+  description: "Devlog entries for {{ cat.name }}."
+---
+{% include "site-header.njk" %}
+
+<main>
+	<section class="devlog-archive">
+		<h2><span class="prompt">$</span> ls -t ~/devlog/{{ cat.slug }}</h2>
+
+		{% include "category-filter.njk" %}
+
+		{% set entries = cat.posts %}
+		{% include "entry-list.njk" %}
+	</section>
+</main>
